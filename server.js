@@ -21,7 +21,7 @@ const pool = new Pool({
 const AGENTS = {
     mobile: 'Mozilla/5.0 (iPhone; CPU iPhone OS 16_6 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/16.6 Mobile/15E148 Safari/604.1',
     tablet: 'Mozilla/5.0 (iPad; CPU OS 16_6 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/16.6 Mobile/15E148 Safari/604.1',
-    desktop: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/116.0.0.0 Safari/537.36'
+    desktop: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/116.0.0.0 Safari/116.0.0.0'
 };
 
 fastify.register(multipart, { limits: { fileSize: 200 * 1024 * 1024 } });
@@ -116,8 +116,9 @@ const start = async () => {
         `);
         await pool.query("ALTER TABLE urls ADD COLUMN IF NOT EXISTS type TEXT DEFAULT 'short'");
         await pool.query("ALTER TABLE urls ADD COLUMN IF NOT EXISTS device TEXT DEFAULT 'desktop'");
-        await fastify.listen({ port: process.env.PORT || 3032, host: '0.0.0.0' });
-        console.log(`🚀 [YOTSUBA] Online en puerto 3032`);
+        // Puerto cambiado a 3033 aquí abajo:
+        await fastify.listen({ port: process.env.PORT || 3033, host: '0.0.0.0' });
+        console.log(`🚀 [YOTSUBA] Online en puerto 3033`);
     } catch (err) {
         process.exit(1);
     }
